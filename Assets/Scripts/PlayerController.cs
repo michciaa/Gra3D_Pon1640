@@ -49,6 +49,14 @@ public class PlayerController : MonoBehaviour
         characterController.Move(move * speed * Time.deltaTime);      
   
     }
+
+    public void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+       if(hit.gameObject.tag == "PickUp")
+        {
+            hit.gameObject.GetComponent<PickUp>().Picked();
+        } 
+    }
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
