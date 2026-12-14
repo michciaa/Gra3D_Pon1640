@@ -7,4 +7,9 @@ public class PickUp : MonoBehaviour
         Debug.Log("Podniosłem");
         Destroy(this.gameObject);
     }
+
+    public void Rotation()
+    {
+        transform.Rotate(new Vector3(0, 0.5f, 0));
+    }
 }

@@ -13,20 +13,32 @@ public class GameManager : MonoBehaviour
 
     public int points = 0;
 
+    public int redKey = 0;
+    public int greenKey = 0;
+    
+    public int goldKey = 0;
+
     public void AddPoints(int point)
     {
         points += point;
     }
 
-    public void AddTime(int time)
+    public void AddKey(KeyColor color)
     {
-        timeToEnd += time;
+        if(color == KeyColor.Gold) goldKey++;
+        else if(color == KeyColor.Green) greenKey++;
+        else if (color == KeyColor.Red) redKey++;
+    }
+
+    public void AddTime(int addTime)
+    {
+        timeToEnd += addTime;
     }
 
     public void FreezeTime(int freeze)
     {
-          CancelInvoke("Stopper");
-          InvokeRepeating("Stopper", freeze, 1);
+        CancelInvoke("Stopper");
+        InvokeRepeating("Stopper", freeze, 1);
     }
 
     void Start()
@@ -58,6 +70,16 @@ public class GameManager : MonoBehaviour
             {
                 PauseGame();
             }
+        }
+    }
+
+    void PickUpCheck()
+    {
+        if(Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            Debug.Log("Actual Time: " + timeToEnd);
+            Debug.Log($"Key red: {redKey} green: {greenKey} gold {goldKey}");
+            Debug.Log($"Points: {points}");
         }
     }
 
