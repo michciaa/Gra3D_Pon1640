@@ -1,11 +1,13 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using TMPro;
 public class GameManager : MonoBehaviour
 {
     public static GameManager gameManager;
     public int timeToEnd;
+
+    public TMP_Text timeText; 
 
     bool gamePaused = false;
     bool endGame = false;
@@ -71,6 +73,12 @@ public class GameManager : MonoBehaviour
                 PauseGame();
             }
         }
+        UpdateUI();
+    }
+
+    void UpdateUI()
+    {
+        timeText.text = "Czas: " + timeToEnd + " s";
     }
 
     void PickUpCheck()
